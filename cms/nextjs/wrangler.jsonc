@@ -1,0 +1,18 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "cms-nextjs",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	// Wrangler's default adds __name() helpers that break inline scripts Next.js serializes into the page.
+	"keep_names": false,
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS",
+	},
+	// Keep runtime variables set in the Cloudflare dashboard when deploying.
+	"keep_vars": true,
+	"observability": {
+		"enabled": true,
+	},
+}

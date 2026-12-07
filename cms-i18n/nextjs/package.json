@@ -7,6 +7,8 @@
 		"dev": "next dev --turbopack",
 		"build": "next build",
 		"start": "next start",
+		"preview:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+		"deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
 		"test": "tsx --test src/lib/directus/*.test.ts",
 		"generate:types": "tsx ./src/lib/directus/generateDirectusTypes.ts",
 		"lint": "next lint",
@@ -17,6 +19,7 @@
 		"@directus/sdk": "27.2.0",
 		"@directus/visual-editing": "2.1.0",
 		"@hookform/resolvers": "^5.9.2",
+		"@opennextjs/cloudflare": "1.20.20",
 		"@radix-ui/react-checkbox": "^1.1.4",
 		"@radix-ui/react-collapsible": "^1.1.3",
 		"@radix-ui/react-dialog": "^1.1.6",
@@ -68,7 +71,8 @@
 		"tailwindcss-animate": "^1.0.7",
 		"tsx": "^4.19.3",
 		"typescript": "^5.8.3",
-		"typescript-eslint": "^8.29.1"
+		"typescript-eslint": "^8.29.1",
+		"wrangler": "4.171.0"
 	},
 	"engines": {
 		"node": ">=22.23.4"
@@ -84,5 +88,21 @@
 		"postcss@<8.5.23": "^8.5.32",
 		"sharp@<0.35.5": "^0.35.5",
 		"postcss-selector-parser@<6.1.5": "^6.1.6"
+	},
+	"cloudflare": {
+		"bindings": {
+			"NEXT_PUBLIC_DIRECTUS_URL": {
+				"description": "URL of your Directus instance, e.g. https://example.directus.app. Also add it as a build variable."
+			},
+			"DIRECTUS_SERVER_TOKEN": {
+				"description": "Static token from your Directus admin user (Users Directory → Token). Also add it as a build variable."
+			},
+			"NEXT_PUBLIC_SITE_URL": {
+				"description": "Public URL of this site, e.g. https://my-site.example.workers.dev. Also add it as a build variable."
+			},
+			"NEXT_PUBLIC_ENABLE_VISUAL_EDITING": {
+				"description": "Visual editing is on by default. Set to false to turn it off."
+			}
+		}
 	}
 }

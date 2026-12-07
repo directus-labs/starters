@@ -1,0 +1,5 @@
+# Values for `wrangler dev` and the Deploy to Cloudflare setup screen. Copy to .dev.vars for local use.
+PUBLIC_DIRECTUS_URL=http://localhost:8055
+DIRECTUS_SERVER_TOKEN=your_admin_static_token
+PUBLIC_SITE_URL=http://localhost:8787
+PUBLIC_ENABLE_VISUAL_EDITING=true

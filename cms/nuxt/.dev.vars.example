@@ -1,0 +1,5 @@
+# Values for `wrangler dev` and the Deploy to Cloudflare setup screen. Copy to .dev.vars for local use.
+DIRECTUS_URL=http://localhost:8055
+DIRECTUS_SERVER_TOKEN=your_admin_static_token
+NUXT_PUBLIC_SITE_URL=http://localhost:8787
+NUXT_PUBLIC_ENABLE_VISUAL_EDITING=true

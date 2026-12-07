@@ -5,6 +5,8 @@
     "build": "astro build",
     "dev": "astro dev",
     "preview": "astro preview",
+    "preview:cloudflare": "WORKERS_CI=1 astro build && wrangler dev",
+    "deploy:cloudflare": "WORKERS_CI=1 astro build && wrangler deploy",
     "start": "astro dev",
     "test": "tsx --test src/lib/*.test.ts",
     "format": "biome format --write .",
@@ -13,6 +15,7 @@
     "generate:types": "tsx ./src/lib/directus/generateDirectusTypes.ts"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "14.4.10",
     "@astrojs/react": "7.1.5",
     "@astrojs/vercel": "11.0.20",
     "@directus/sdk": "27.2.0",
@@ -74,10 +77,28 @@
     "tsx": "4.21.0",
     "typescript": "5.8.3",
     "typescript-eslint": "8.57.2",
-    "vite": "8.3.7"
+    "vite": "8.3.7",
+    "wrangler": "4.171.0"
   },
   "overrides": {
     "sharp@<0.35.5": "^0.35.5",
     "postcss-selector-parser@<6.1.5": "^6.1.6"
-  }
+  },
+  "cloudflare": {
+    "bindings": {
+      "PUBLIC_DIRECTUS_URL": {
+        "description": "URL of your Directus instance, e.g. https://example.directus.app. Also add it as a build variable."
+      },
+      "DIRECTUS_SERVER_TOKEN": {
+        "description": "Static token from your Directus admin user (Users Directory → Token). Also add it as a build variable."
+      },
+      "PUBLIC_SITE_URL": {
+        "description": "Public URL of this site, e.g. https://my-site.example.workers.dev. Also add it as a build variable."
+      },
+      "PUBLIC_ENABLE_VISUAL_EDITING": {
+        "description": "Visual editing is on by default. Set to false to turn it off."
+      }
+    }
+  },
+  "packageManager": "pnpm@10.28.2"
 }

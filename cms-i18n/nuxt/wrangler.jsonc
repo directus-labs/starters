@@ -1,0 +1,10 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "cms-i18n-nuxt",
+	"compatibility_date": "2026-12-01",
+	// Keep runtime variables set in the Cloudflare dashboard when deploying.
+	"keep_vars": true,
+	"observability": {
+		"enabled": true,
+	},
+}
