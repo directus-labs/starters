@@ -10,6 +10,8 @@
 		// Serve /blog as-is instead of redirecting to /blog/, matching Vercel.
 		"html_handling": "drop-trailing-slash",
 	},
+	// Keep runtime variables set in the Cloudflare dashboard when deploying.
+	"keep_vars": true,
 	"observability": {
 		"enabled": true,
 	},

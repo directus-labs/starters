@@ -4,22 +4,19 @@ import { PUBLIC_DIRECTUS_URL } from '$env/static/public';
 import type { SvelteRedirect } from '$lib/directus/fetchRedirects';
 import { fetchRedirects } from '$lib/directus/fetchRedirects';
 
-let redirectRules: SvelteRedirect[] = [];
+let redirectRules: SvelteRedirect[] | undefined;
 
-let redirectsLoaded: Promise<void> | undefined;
+// Loaded on request, not at import: Cloudflare Workers block fetch() outside a request. Only a successful
+// load is cached, so a failed one is retried on the next request.
+async function getRedirects(): Promise<SvelteRedirect[]> {
+	if (redirectRules) return redirectRules;
 
-// Loaded on the first request, not at import: Cloudflare Workers block fetch() outside a request.
-function loadRedirects(): Promise<void> {
-	redirectsLoaded ??= (async () => {
-		try {
-			redirectRules = await fetchRedirects();
-			console.info(`[hooks] Loaded ${redirectRules.length} redirects`);
-		} catch (error: unknown) {
-			console.error('[hooks] Failed to load redirects:', error);
-		}
-	})();
-
-	return redirectsLoaded;
+	try {
+		redirectRules = await fetchRedirects();
+		return redirectRules;
+	} catch {
+		return [];
+	}
 }
 
 export const handle: Handle = async ({ event, resolve }) => {
@@ -30,11 +27,10 @@ export const handle: Handle = async ({ event, resolve }) => {
 		return new Response('Not found', { status: 404 });
 	}
 
-	await loadRedirects();
-
+	const rules = await getRedirects();
 	const incomingPath = event.url.pathname.replace(/\/$/, '') || '/';
 
-	const match = redirectRules.find((r) => {
+	const match = rules.find((r) => {
 		const sourcePath = r.source.replace(/\/$/, '') || '/';
 		return sourcePath === incomingPath;
 	});
