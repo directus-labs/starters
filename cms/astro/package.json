@@ -99,5 +99,6 @@
         "description": "Visual editing is on by default. Set to false to turn it off."
       }
     }
-  }
+  },
+  "packageManager": "pnpm@10.28.2"
 }
