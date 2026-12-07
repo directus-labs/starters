@@ -10,12 +10,6 @@
 		"directory": ".open-next/assets",
 		"binding": "ASSETS",
 	},
-	"services": [
-		{
-			"binding": "WORKER_SELF_REFERENCE",
-			"service": "cms-nextjs",
-		},
-	],
 	// Keep runtime variables set in the Cloudflare dashboard when deploying.
 	"keep_vars": true,
 	"observability": {

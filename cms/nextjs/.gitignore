@@ -7,3 +7,4 @@ node_modules/
 .open-next/
 .wrangler/
 .dev.vars*
+!.dev.vars.example

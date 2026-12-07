@@ -8,7 +8,7 @@
 		"build": "next build",
 		"start": "next start",
 		"preview:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-		"deploy:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+		"deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
 		"test": "tsx --test src/lib/directus/*.test.ts",
 		"generate:types": "tsx ./src/lib/directus/generateDirectusTypes.ts",
 		"lint": "next lint",
@@ -90,5 +90,21 @@
 		"postcss@<8.5.23": "^8.5.32",
 		"sharp@<0.35.5": "^0.35.5",
 		"postcss-selector-parser@<6.1.5": "^6.1.6"
+	},
+	"cloudflare": {
+		"bindings": {
+			"NEXT_PUBLIC_DIRECTUS_URL": {
+				"description": "URL of your Directus instance, e.g. https://example.directus.app. Also add it as a build variable."
+			},
+			"DIRECTUS_SERVER_TOKEN": {
+				"description": "Static token from your Directus admin user (Users Directory → Token). Also add it as a build variable."
+			},
+			"NEXT_PUBLIC_SITE_URL": {
+				"description": "Public URL of this site, e.g. https://my-site.example.workers.dev. Also add it as a build variable."
+			},
+			"NEXT_PUBLIC_ENABLE_VISUAL_EDITING": {
+				"description": "Visual editing is on by default. Set to false to turn it off."
+			}
+		}
 	}
 }
