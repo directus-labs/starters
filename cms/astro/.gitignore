@@ -4,3 +4,7 @@ dist/
 .vercel/
 node_modules/
 tsconfig.tsbuildinfo
+
+# Cloudflare
+.wrangler/
+.dev.vars*

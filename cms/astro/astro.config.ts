@@ -1,4 +1,6 @@
 import 'dotenv/config';
+import cloudflare from '@astrojs/cloudflare';
+import { cacheCloudflare } from '@astrojs/cloudflare/cache';
 import react from '@astrojs/react';
 import vercel from '@astrojs/vercel';
 import { defineConfig, memoryCache } from 'astro/config';
@@ -7,6 +9,8 @@ import { fetchRedirects } from './src/lib/fetchRedirects';
 const directusUrl = process.env.PUBLIC_DIRECTUS_URL || process.env.DIRECTUS_URL || '';
 const directusHost = directusUrl?.split('//')[1];
 const siteUrl = process.env.PUBLIC_SITE_URL || 'http://localhost:3000';
+// Workers Builds sets WORKERS_CI; everywhere else builds for Vercel.
+const isCloudflare = Boolean(process.env.WORKERS_CI);
 
 // Gracefully handle missing Directus URL during build/config evaluation
 // fetchRedirects will return empty array if Directus is not available
@@ -26,7 +30,10 @@ export default defineConfig({
     port: 3000,
     host: true,
   },
-  adapter: vercel(),
+  // The starter renders no <Image> components, so Cloudflare needs no Images binding.
+  adapter: isCloudflare ? cloudflare({ imageService: 'passthrough' }) : vercel(),
+  // The starter never reads Astro.session; without this the Cloudflare adapter provisions a KV namespace for it.
+  session: isCloudflare ? false : undefined,
   integrations: [react()],
   image: {
     remotePatterns: [
@@ -54,6 +61,6 @@ export default defineConfig({
   cache: {
     // memoryCache() is per-process only; in serverless/edge deployments each
     // function instance has its own isolated cache with no cross-instance sharing.
-    provider: memoryCache(),
+    provider: isCloudflare ? cacheCloudflare() : memoryCache(),
   },
 });

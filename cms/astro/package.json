@@ -5,6 +5,8 @@
     "build": "astro build",
     "dev": "astro dev",
     "preview": "astro preview",
+    "preview:cloudflare": "WORKERS_CI=1 astro build && wrangler dev",
+    "deploy:cloudflare": "WORKERS_CI=1 astro build && wrangler deploy",
     "start": "astro dev",
     "test": "tsx --test src/lib/*.test.ts",
     "format": "biome format --write .",
@@ -13,6 +15,7 @@
     "generate:types": "tsx ./src/lib/directus/generateDirectusTypes.ts"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "14.4.10",
     "@astrojs/react": "7.1.5",
     "@astrojs/vercel": "11.0.20",
     "@directus/sdk": "27.2.0",
@@ -74,7 +77,8 @@
     "tsx": "4.21.0",
     "typescript": "5.8.3",
     "typescript-eslint": "8.57.2",
-    "vite": "8.3.7"
+    "vite": "8.3.7",
+    "wrangler": "4.171.0"
   },
   "overrides": {
     "sharp@<0.35.5": "^0.35.5",

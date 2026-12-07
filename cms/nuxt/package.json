@@ -12,6 +12,8 @@
 		"start": "nuxt start",
 		"generate": "nuxt generate",
 		"preview": "nuxt preview",
+		"preview:cloudflare": "WORKERS_CI=1 nuxt build && wrangler dev",
+		"deploy:cloudflare": "WORKERS_CI=1 nuxt build && wrangler deploy",
 		"postinstall": "nuxt prepare",
 		"typecheck": "nuxt typecheck",
 		"lint": "eslint --cache .",
@@ -37,7 +39,8 @@
 		"readline-sync": "1.4.10",
 		"typescript": "5.8.3",
 		"vue-eslint-parser": "10.2.0",
-		"vue-tsc": "3.2.2"
+		"vue-tsc": "3.2.2",
+		"wrangler": "4.171.0"
 	},
 	"dependencies": {
 		"@directus/sdk": "27.2.0",

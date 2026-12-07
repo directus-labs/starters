@@ -2,3 +2,8 @@
 .next/
 out/
 node_modules/
+
+# Cloudflare
+.open-next/
+.wrangler/
+.dev.vars*

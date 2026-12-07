@@ -6,14 +6,21 @@ import { fetchRedirects } from '$lib/directus/fetchRedirects';
 
 let redirectRules: SvelteRedirect[] = [];
 
-const redirectsLoaded: Promise<void> = (async () => {
-	try {
-		redirectRules = await fetchRedirects();
-		console.info(`[hooks] Loaded ${redirectRules.length} redirects`);
-	} catch (error: unknown) {
-		console.error('[hooks] Failed to load redirects:', error);
-	}
-})();
+let redirectsLoaded: Promise<void> | undefined;
+
+// Loaded on the first request, not at import: Cloudflare Workers block fetch() outside a request.
+function loadRedirects(): Promise<void> {
+	redirectsLoaded ??= (async () => {
+		try {
+			redirectRules = await fetchRedirects();
+			console.info(`[hooks] Loaded ${redirectRules.length} redirects`);
+		} catch (error: unknown) {
+			console.error('[hooks] Failed to load redirects:', error);
+		}
+	})();
+
+	return redirectsLoaded;
+}
 
 export const handle: Handle = async ({ event, resolve }) => {
 	// Mitigates GHSA-pfhg-q3qv-9q6r: SvelteKit 2 can redirect `use:enhance` form submissions to another site
@@ -23,7 +30,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 		return new Response('Not found', { status: 404 });
 	}
 
-	await redirectsLoaded;
+	await loadRedirects();
 
 	const incomingPath = event.url.pathname.replace(/\/$/, '') || '/';
 
