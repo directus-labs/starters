@@ -12,10 +12,12 @@ async function getRedirects(): Promise<SvelteRedirect[]> {
 	if (redirectRules) return redirectRules;
 
 	try {
-		redirectRules = await fetchRedirects();
+		const loaded = await fetchRedirects();
+		// Two first requests can load at once; keep the first result so a slow, older load can't replace it.
+		redirectRules ??= loaded;
 		return redirectRules;
 	} catch {
-		return [];
+		return redirectRules ?? [];
 	}
 }
 
