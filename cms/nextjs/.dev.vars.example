@@ -1,4 +1,5 @@
-# Values for `wrangler dev` and the Deploy to Cloudflare setup screen. Copy to .dev.vars for local use.
+# Values for the Deploy to Cloudflare setup screen. For local preview, put them in .env: the build reads it,
+# and Wrangler uses it unless a .dev.vars file exists.
 # URL of your Directus instance, e.g. https://example.directus.app.
 NEXT_PUBLIC_DIRECTUS_URL=http://localhost:8055
 # Static token from your Directus admin user (Users Directory → Token).
