@@ -5,8 +5,6 @@
     "build": "astro build",
     "dev": "astro dev",
     "preview": "astro preview",
-    "preview:cloudflare": "WORKERS_CI=1 astro build && wrangler dev",
-    "deploy:cloudflare": "WORKERS_CI=1 astro build && wrangler deploy",
     "start": "astro dev",
     "test": "tsx --test src/lib/*.test.ts",
     "format": "biome format --write .",

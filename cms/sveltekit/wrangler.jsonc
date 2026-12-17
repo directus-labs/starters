@@ -1,5 +1,5 @@
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
+	"$schema": "https://unpkg.com/wrangler/config-schema.json",
 	"name": "cms-svelte",
 	"main": ".svelte-kit/cloudflare/_worker.js",
 	"compatibility_date": "2026-12-01",

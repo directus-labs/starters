@@ -117,7 +117,7 @@ You can instantly deploy this template using one of the following platforms:
 
 > **Cloudflare:** the build reads your Directus settings, so during setup add `DIRECTUS_URL`, `NUXT_PUBLIC_SITE_URL` and
 > `DIRECTUS_SERVER_TOKEN` under **Build variables** as well as **Variables and secrets**. To deploy from your machine
-> instead, log in with `npx wrangler login` and run `pnpm run deploy:cloudflare`.
+> instead, log in with `npx wrangler login` and run `WORKERS_CI=1 pnpm run build && npx wrangler deploy`.
 
 ### **Environment Variables**
 

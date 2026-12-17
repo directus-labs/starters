@@ -7,7 +7,6 @@
 		"dev": "next dev --turbopack",
 		"build": "next build",
 		"start": "next start",
-		"preview:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
 		"deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
 		"test": "tsx --test src/lib/directus/*.test.ts",
 		"generate:types": "tsx ./src/lib/directus/generateDirectusTypes.ts",

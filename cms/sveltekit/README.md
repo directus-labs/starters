@@ -78,8 +78,8 @@ You can instantly deploy this template using Vercel or Cloudflare:
 
 > **Cloudflare:** the build reads your Directus settings, so during setup add `PUBLIC_DIRECTUS_URL`, `PUBLIC_SITE_URL` and
 > `DIRECTUS_SERVER_TOKEN` under **Build variables** as well as **Variables and secrets**. To deploy from your machine
-> instead, log in with `npx wrangler login` and run `pnpm run deploy:cloudflare`. For `pnpm run preview:cloudflare`, put
-> the settings in `.env`: the build reads it, and Wrangler uses it too unless a `.dev.vars` file exists.
+> instead, log in with `npx wrangler login` and run `WORKERS_CI=1 pnpm run build && npx wrangler deploy`. To preview locally, run
+> `WORKERS_CI=1 pnpm run build && npx wrangler dev`. Put the settings in `.env`: the build reads it, and Wrangler uses it too unless a `.dev.vars` file exists.
 
 ---
 
