@@ -28,7 +28,9 @@ export default defineEventHandler(async (event) => {
 		const countPromise = directusServer.request(
 			aggregate('posts', {
 				aggregate: { count: '*' },
-				filter: { status: { _eq: 'published' } },
+				query: {
+					filter: { status: { _eq: 'published' } },
+				},
 			}),
 		);
 

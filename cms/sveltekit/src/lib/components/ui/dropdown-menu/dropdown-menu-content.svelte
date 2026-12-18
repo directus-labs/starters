@@ -8,7 +8,6 @@
 		ref = $bindable(null),
 		class: className,
 		sideOffset = 4,
-		children,
 		...restProps
 	}: DropdownMenuPrimitive.ContentProps = $props();
 </script>
@@ -21,6 +20,4 @@
 		className
 	)}
 	{...restProps}
->
-	{@render children?.()}
-</DropdownMenuPrimitive.Content>
+/>
