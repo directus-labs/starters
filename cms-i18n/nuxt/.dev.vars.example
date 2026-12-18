@@ -1,0 +1,10 @@
+# Values for the Deploy to Cloudflare setup screen. For local preview, put them in .env: the build reads it,
+# and Wrangler uses it unless a .dev.vars file exists.
+# URL of your Directus instance, e.g. https://example.directus.app.
+DIRECTUS_URL=http://localhost:8055
+# Static token from your Directus admin user (Users Directory → Token).
+DIRECTUS_SERVER_TOKEN=your_admin_static_token
+# Public URL of this site, e.g. https://my-site.example.workers.dev.
+NUXT_PUBLIC_SITE_URL=http://localhost:8787
+# Visual editing is on by default. Set to false to turn it off.
+NUXT_PUBLIC_ENABLE_VISUAL_EDITING=true

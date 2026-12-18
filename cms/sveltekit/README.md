@@ -70,13 +70,20 @@ For instructions on setting up Directus, choose one of the following:
 
 ## 🚀 One-Click Deploy
 
-You can instantly deploy this template using Vercel:
+You can instantly deploy this template using Vercel or Cloudflare:
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/directus-labs/starters/tree/main/cms/sveltekit&env=PUBLIC_DIRECTUS_URL,PUBLIC_SITE_URL,DIRECTUS_SERVER_TOKEN,PUBLIC_ENABLE_VISUAL_EDITING)
 
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/directus-labs/starters/tree/main/cms/sveltekit)
+
+> **Cloudflare:** the build reads your Directus settings, so during setup add `PUBLIC_DIRECTUS_URL`, `PUBLIC_SITE_URL` and
+> `DIRECTUS_SERVER_TOKEN` under **Build variables** as well as **Variables and secrets**. To deploy from your machine
+> instead, log in with `npx wrangler login` and run `WORKERS_CI=1 pnpm run build && npx wrangler deploy`. To preview locally, run
+> `WORKERS_CI=1 pnpm run build && npx wrangler dev`. Put the settings in `.env`: the build reads it, and Wrangler uses it too unless a `.dev.vars` file exists.
+
 ---
 
-> ⚡️ **This SvelteKit starter is pre-configured for Vercel.**
+> ⚡️ **This SvelteKit starter is pre-configured for Vercel and Cloudflare Workers.**
 >
 > To deploy on Netlify:
 >

@@ -102,5 +102,13 @@ export default defineNuxtConfig({
 		sources: ['/api/sitemap'],
 	},
 
+	// Workers Builds sets WORKERS_CI, so Nitro picks the cloudflare-module preset there and these options apply.
+	nitro: {
+		cloudflare: {
+			deployConfig: true,
+			nodeCompat: true,
+		},
+	},
+
 	compatibilityDate: '2025-01-16',
 });

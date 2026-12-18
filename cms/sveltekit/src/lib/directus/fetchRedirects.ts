@@ -58,6 +58,6 @@ export async function fetchRedirects(): Promise<SvelteRedirect[]> {
 		return processedRedirects;
 	} catch (error) {
 		console.error('Error loading redirects', error);
-		return [];
+		throw error;
 	}
 }

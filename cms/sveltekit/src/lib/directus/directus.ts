@@ -43,10 +43,15 @@ const queue = new Queue({ intervalCap: 10, interval: 500, carryoverConcurrencyCo
 
 const directusUrl = PUBLIC_DIRECTUS_URL;
 
+// Cloudflare Workers cancel a request that waits on another request's timer, so the shared queue is skipped there.
+const isCloudflareWorker =
+	typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers';
+
 const getDirectus = () => {
 	const directus = createDirectus<Schema>(directusUrl, {
 		globals: {
-			fetch: (...args) => queue.add(() => fetchRetry(0, ...args))
+			fetch: (...args) =>
+				isCloudflareWorker ? fetchRetry(0, ...args) : queue.add(() => fetchRetry(0, ...args))
 		}
 	}).with(rest());
 

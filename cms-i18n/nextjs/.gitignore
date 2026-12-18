@@ -3,3 +3,9 @@
 out/
 .pnpm-store
 node_modules/
+
+# Cloudflare
+.open-next/
+.wrangler/
+.dev.vars*
+!.dev.vars.example

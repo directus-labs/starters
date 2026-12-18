@@ -99,6 +99,12 @@ You can instantly deploy this template using one of the following platforms:
 
 [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/directus-labs/starters&branch=main&create_from_path=cms-i18n/nextjs)
 
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/directus-labs/starters/tree/main/cms-i18n/nextjs)
+
+> **Cloudflare:** the build reads your Directus settings, so during setup add `NEXT_PUBLIC_DIRECTUS_URL`, `NEXT_PUBLIC_SITE_URL` and
+> `DIRECTUS_SERVER_TOKEN` under **Build variables** as well as **Variables and secrets**. To deploy from your machine
+> instead, log in with `npx wrangler login` and run `pnpm run deploy`.
+
 ### **Environment Variables**
 
 To get started, you need to configure environment variables. Follow these steps:
