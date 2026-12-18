@@ -12,6 +12,17 @@
 
 * add frontend bot email ([#130](https://github.com/directus-labs/starters/issues/130)) ([6886590](https://github.com/directus-labs/starters/commit/688659039666515c2a477f1a96d8e4f648e18ce2))
 
+## 2.2.1
+
+### Patch Changes
+
+- 27f5403: Get the CMS frontends passing typecheck and lint, and clear the high security alerts that have a fix.
+  
+  - Nuxt (cms and cms-i18n): the header and footer are typed from what `/api/site-data` fetches, the post count uses `aggregate()`, and `no-console` allows `warn` and `error` (still blocks `log`).
+  - SvelteKit: the dropdown-menu components are ported to Svelte 5 and bits-ui 2, and the form components no longer warn in svelte-check.
+  - Next.js: removed the unused `shadcn` CLI from runtime dependencies, which drops the vulnerable Zod 3 copy. Run `npx shadcn@latest add` to add components.
+  - SvelteKit: `@sveltejs/adapter-vercel` 6.3.5, and the unused `experimental.remoteFunctions` flag is off.
+
 ## 2.2.0
 
 ### Minor Changes
